@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Pedal ReTrig — managed C# port of Intoxicat GenRe (General Retrigger Machine).
+
+    Mandatory project-wide properties (Build §1.2):
+      • TargetFramework=net10.0-windows  (matches ReBuzz's own DLLs)
+      • UseWPF=true                      (BuzzGUI.Interfaces transitively needs WPF)
+      • DebugType=none                   (ReBuzz never reads .pdb)
+      • DebugSymbols=false               (matching companion)
+      • GenerateDependencyFile=false     (ReBuzz uses its own loader; .deps.json unused)
+      • NoWarn=MSB3277                   (silences harmless ReBuzz transitive-ref warnings)
+
+    AssemblyName ends in ".NET" — required for ReBuzz to route the DLL to its
+    managed-machine loader (Build §2). Filename "Pedal ReTrig.NET.dll" appears
+    as "Pedal ReTrig" in the machine browser.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <NoWarn>MSB3277</NoWarn>
+    <AssemblyName>Pedal ReTrig.NET</AssemblyName>
+    <RootNamespace>PedalReTrig</RootNamespace>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="BuzzGUI.Interfaces">
+      <HintPath>C:\Program Files\ReBuzz\BuzzGUI.Interfaces.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!--
+    Post-build deploy (Build §1.3). Effects go to Gear\Effects.
+    $(TargetPath) resolves to just the freshly-built .dll, so even if someone
+    later flips DebugType back on, the .pdb stays out of the gear folder.
+    ContinueOnError keeps builds green when ReBuzz holds the DLL open.
+  -->
+  <Target Name="DeployToReBuzz" AfterTargets="Build">
+    <Message Text="Deploying $(TargetFileName) → C:\Program Files\ReBuzz\Gear\Effects\"
+             Importance="high" />
+    <Copy SourceFiles="$(TargetPath)"
+          DestinationFolder="C:\Program Files\ReBuzz\Gear\Effects\"
+          ContinueOnError="true" />
+  </Target>
+
+</Project>
