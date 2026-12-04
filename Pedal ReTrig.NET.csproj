@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    Pedal ReTrig — managed C# port of Intoxicat GenRe (General Retrigger Machine).
+    Pedal ReTrig v2.0 — managed C# port of Intoxicat GenRe (General Retrigger Machine).
 
     Mandatory project-wide properties (Build §1.2):
       • TargetFramework=net10.0-windows  (matches ReBuzz's own DLLs)
@@ -24,6 +24,7 @@
     <NoWarn>MSB3277</NoWarn>
     <AssemblyName>Pedal ReTrig.NET</AssemblyName>
     <RootNamespace>PedalReTrig</RootNamespace>
+    <Version>2.0.0</Version>
     <Nullable>disable</Nullable>
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
@@ -36,15 +37,16 @@
   </ItemGroup>
 
   <!--
-    Post-build deploy (Build §1.3). Effects go to Gear\Effects.
+    Post-build deploy (Build §1.3). Effects go to Gear\Effects, together with
+    the preset bundle named <MachineName>.prs.xml so it auto-loads (Build §3.1).
     $(TargetPath) resolves to just the freshly-built .dll, so even if someone
     later flips DebugType back on, the .pdb stays out of the gear folder.
     ContinueOnError keeps builds green when ReBuzz holds the DLL open.
   -->
   <Target Name="DeployToReBuzz" AfterTargets="Build">
-    <Message Text="Deploying $(TargetFileName) → C:\Program Files\ReBuzz\Gear\Effects\"
+    <Message Text="Deploying $(TargetFileName) + presets → C:\Program Files\ReBuzz\Gear\Effects\"
              Importance="high" />
-    <Copy SourceFiles="$(TargetPath)"
+    <Copy SourceFiles="$(TargetPath);$(MSBuildProjectDirectory)\Pedal ReTrig.prs.xml"
           DestinationFolder="C:\Program Files\ReBuzz\Gear\Effects\"
           ContinueOnError="true" />
   </Target>

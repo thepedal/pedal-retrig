@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PresetDictionary>
+  <Item Key="process_001">
+    <Preset Machine="Pedal ReTrig">
+      <Parameters>
+        <Parameter Name="ReTrigLength" Group="1" Index="0" Track="0" Value="32" />
+        <Parameter Name="Retrigger Vol" Group="1" Index="2" Track="0" Value="155" />
+        <Parameter Name="BufferMode" Group="1" Index="3" Track="0" Value="0" />
+        <Parameter Name="Effect Command" Group="1" Index="4" Track="0" Value="2" />
+        <Parameter Name="Argument" Group="1" Index="5" Track="0" Value="49" />
+        <Parameter Name="Attack" Group="1" Index="6" Track="0" Value="62" />
+        <Parameter Name="Decay" Group="1" Index="7" Track="0" Value="115" />
+        <Parameter Name="Dry Volume" Group="1" Index="8" Track="0" Value="0" />
+      </Parameters>
+      <Attributes />
+    </Preset>
+  </Item>
+</PresetDictionary>
