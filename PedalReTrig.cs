@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 thepedal
+// Behaviour after Intoxicat GenRe by Karl Nilsson (2005-2006); none of its source was used.
+//
 // =============================================================================
 //  Pedal ReTrig v2.0 — managed ReBuzz port of Intoxicat GenRe
 //  (General Retrigger Machine, Karl Nilsson, Buzz, 2006).
@@ -32,7 +36,10 @@
 // =============================================================================
 
 using System;
+using System.Collections.Generic;
+using System.Windows;
 using Buzz.MachineInterface;
+using BuzzGUI.Common;
 using BuzzGUI.Interfaces;
 
 namespace PedalReTrig
@@ -43,7 +50,33 @@ namespace PedalReTrig
                  MaxTracks = 0)]
     public class PedalReTrigMachine : IBuzzMachine
     {
-        public const string Version = "2.0.0";
+        public const string Version = "2.0.1";
+
+        // Right-click menu
+        public IEnumerable<IMenuItem> Commands
+        {
+            get
+            {
+                yield return new MenuItemVM()
+                {
+                    Text = "About...",
+                    Command = new SimpleCommand()
+                    {
+                        CanExecuteDelegate = p => true,
+                        ExecuteDelegate = p => MessageBox.Show(
+                            "Pedal ReTrig   v" + Version + "\n\n" +
+                            "Captures audio on a trigger and repeats it, with\n" +
+                            "tracker-style commands to bend each repeat.\n\n" +
+                            "A port of Intoxicat GenRe, an original Buzz machine\n" +
+                            "by Karl Nilsson (2005-2006). The design is his.\n\n" +
+                            "Author of this port: thepedal\n" +
+                            "github.com/thepedal/pedal-retrig\n" +
+                            "GNU General Public License v3.0 or later",
+                            "About Pedal ReTrig")
+                    }
+                };
+            }
+        }
 
         readonly IBuzzMachineHost host;
         readonly GenreEngine _engine = new GenreEngine();

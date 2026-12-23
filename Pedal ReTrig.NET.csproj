@@ -24,7 +24,7 @@
     <NoWarn>MSB3277</NoWarn>
     <AssemblyName>Pedal ReTrig.NET</AssemblyName>
     <RootNamespace>PedalReTrig</RootNamespace>
-    <Version>2.0.0</Version>
+    <Version>2.0.1</Version>
     <Nullable>disable</Nullable>
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
@@ -32,6 +32,11 @@
   <ItemGroup>
     <Reference Include="BuzzGUI.Interfaces">
       <HintPath>C:\Program Files\ReBuzz\BuzzGUI.Interfaces.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- MenuItemVM and SimpleCommand, for the About menu entry -->
+    <Reference Include="BuzzGUI.Common">
+      <HintPath>C:\Program Files\ReBuzz\BuzzGUI.Common.dll</HintPath>
       <Private>false</Private>
     </Reference>
   </ItemGroup>

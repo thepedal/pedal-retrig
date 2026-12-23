@@ -207,3 +207,11 @@ From Karl's original help file:
 
 Bugs and comments on this port to its maintainer; bugs and comments on
 the original design concept to Karl at the email above.
+
+---
+
+## Licence
+
+Copyright (C) 2026 thepedal. GNU General Public License v3.0 or later. See
+`LICENSE`. This covers the code of this port. Karl Nilsson's original machine
+is his own work and is not included here.

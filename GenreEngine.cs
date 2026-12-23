@@ -1,3 +1,7 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 thepedal
+// Behaviour after Intoxicat GenRe by Karl Nilsson (2005-2006); none of its source was used.
+//
 // =============================================================================
 //  GenreEngine — the retrigger DSP of Pedal ReTrig v2, free of any ReBuzz types
 //  so it can be tested headless.
